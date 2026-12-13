@@ -26,6 +26,8 @@ def validate_entry(entry, max_chars):
         raise ValueError(f"entry length {len(entry)} outside 1..{max_chars}")
     if "\n" in entry:
         raise ValueError("entry must be one line")
+    if "$" not in entry:
+        raise ValueError("entry must name a dollar figure")
 
 
 def main():
